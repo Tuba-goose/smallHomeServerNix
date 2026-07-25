@@ -78,13 +78,11 @@
 					"/data/blog:/var/lib/ghost/content"
 				];
 
-				environment.url = "https://blog.harmonichell.com";
-
-				cmd = [
-        				"sh" "-c" ''
-            				echo '{"url":"https://blog.harmonichell.com","server":{"port":2368,"host":"::"},"mail":{"transport":"Direct"},"logging":{"transports":["file","stdout"]},"process":"local","paths":{"contentPath":"/var/lib/ghost/content"}}' > config.production.json && exec node current/index.js
-        				''
-    				];
+				environment = {
+					url = "http://harmonichell.com";
+					database__client = "sqlite3";
+					database__connection__filename = "content/data/ghost.db";
+				};	
 				
 			};
 
@@ -93,6 +91,8 @@
 				autoStart = true;
 
 				ports = [ "80:80" ];
+
+				extraOptions = [ "--network=host" ];
 
 				volumes = [
 					"/data/caddy/Caddyfile/Caddyfile:/etc/caddy/Caddyfile:ro"
