@@ -15,6 +15,7 @@
 
 	sops.secrets."nextcloud-env" = { };
 	sops.secrets."cloudflared-env" = { };
+	sops.secrets."ghost-env" = { };
 
 	networking.firewall.allowedTCPPorts = [];
 
@@ -79,10 +80,19 @@
 				];
 
 				environment = {
-					url = "http://harmonichell.com";
+					url = "https://harmonichell.com";
 					database__client = "sqlite3";
 					database__connection__filename = "content/data/ghost.db";
+
+					mail__transport = "SMTP";
+					mail__from = "\"harmonichell\" <noreply@example.com>";
+
+					mail__options__host = "smtp.mailgun.org";
+					mail__options__port = "587";
+					mail__options__secure = "false";
 				};	
+
+				environmentFiles = [ config.sops.secrets."ghost-env".path ];
 				
 			};
 
