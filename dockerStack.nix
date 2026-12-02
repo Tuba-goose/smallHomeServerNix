@@ -25,8 +25,10 @@
 		"d /data/blog 0755 evelynn users -"
 		"d /data/media/ 0755 evelynn users -"
 		"d /data/caddy 0755 evelynn users -"
+		"d /var/lib/plex 0755 yourusername users -"
 		"d /data/media/music 0777 evelynn users -"
-		"d /data/media/tv-movies 0755 evelynn users -"
+		"d /data/media/tv 0777 evelynn users -"
+		"d /data/media/movies 0777 evelynn users -"
 	];
 
 	virtualisation.oci-containers = {
@@ -120,8 +122,8 @@
 
 				volumes = [
       					"/var/lib/plex:/config"
-      					"/data/media/movies:/movies"
-					"/data/media/tv:/tv"
+      					"/data/media/movies:/movies:ro"
+					"/data/media/tv:/tv:ro"
     				];
 
 				environment = {
