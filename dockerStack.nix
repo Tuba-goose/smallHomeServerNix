@@ -26,6 +26,7 @@
 		"d /data/media/ 0755 evelynn users -"
 		"d /data/caddy 0755 evelynn users -"
 		"d /data/media/music 0777 evelynn users -"
+		"d /data/media/tv-movies 0755 evelynn users -"
 	];
 
 	virtualisation.oci-containers = {
@@ -41,12 +42,13 @@
 				volumes = [
 					"/data/nextcloud:/var/www/html"
 					"/data/media/music:/mnt/music-library"
+					"/data/media/movies:/mnt/movies"
+					"/data/media/tv"/mnt/tv"
 				];
 
 				environment = {
 					NEXTCLOUD_ADMIN_USER = "admin";
 
-					# TODO: update domain
 					NEXTCLOUD_TRUSTED_DOMAINS = "cloud.harmonichell.com";
 				};
 				
@@ -107,6 +109,26 @@
 				volumes = [
 					"/data/caddy/Caddyfile/Caddyfile:/etc/caddy/Caddyfile:ro"
 				];
+			};
+
+			plex = {
+				image = "linuxserver/plex:latest";
+
+				autoStart = true;
+
+				ports = [ "32400:32400/tcp" ];
+
+				volumes = [
+      					"/var/lib/plex:/config"
+      					"/data/media/movies:/movies"
+					"/data/media/tv:/tv"
+    				];
+
+				environment = {
+					TZ = "Etc/UTC";	
+					PUID = "1000";
+					PGID = "1000";
+				};
 			};
 
 		 	cloudflared = {
