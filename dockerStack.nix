@@ -85,7 +85,7 @@
 					database__connection__filename = "content/data/ghost.db";
 
 					mail__transport = "SMTP";
-					mail__from = "\"harmonichell\" <noreply@example.com>";
+					mail__from = "\"harmonichell\" <noreply@mail.harmonichell.com>";
 
 					mail__options__host = "smtp.mailgun.org";
 					mail__options__port = "587";
