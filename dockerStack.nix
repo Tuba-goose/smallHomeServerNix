@@ -43,7 +43,7 @@
 					"/data/nextcloud:/var/www/html"
 					"/data/media/music:/mnt/music-library"
 					"/data/media/movies:/mnt/movies"
-					"/data/media/tv"/mnt/tv"
+					"/data/media/tv:/mnt/tv"
 				];
 
 				environment = {
