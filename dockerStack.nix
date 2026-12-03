@@ -25,7 +25,8 @@
 		"d /data/blog 0755 evelynn users -"
 		"d /data/media/ 0755 evelynn users -"
 		"d /data/caddy 0755 evelynn users -"
-		"d /var/lib/plex 0755 yourusername users -"
+		"d /data/jellyfin/config 0755 evelynn users -"
+    		"d /data/jellyfin/cache 0755 evelynn users -"
 		"d /data/media/music 0777 evelynn users -"
 		"d /data/media/tv 0777 evelynn users -"
 		"d /data/media/movies 0777 evelynn users -"
@@ -113,25 +114,19 @@
 				];
 			};
 
-			plex = {
-				image = "linuxserver/plex:latest";
-
-				autoStart = true;
-
-				ports = [ "32400:32400/tcp" ];
-
-				volumes = [
-      					"/var/lib/plex:/config"
-      					"/data/media/movies:/movies:ro"
-					"/data/media/tv:/tv:ro"
-    				];
-
-				environment = {
-					TZ = "Etc/UTC";	
-					PUID = "1000";
-					PGID = "1000";
-				};
+			
+			jellyfin = {
+  				image = "jellyfin/jellyfin:latest";
+  				autoStart = true;
+  				ports = [ "8096:8096" ];
+  				volumes = [
+    					"/data/jellyfin/config:/config"
+    					"/data/jellyfin/cache:/cache"
+    					"/data/media/tv:/media/tv:ro"
+    					"/data/media/movies:/media/movies:ro"
+  				];
 			};
+
 
 		 	cloudflared = {
 				image = "cloudflare/cloudflared:latest";
